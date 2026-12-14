@@ -43,18 +43,19 @@ def probe_video(mp4: pathlib.Path) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Benchmark tela render vs ComfyUI H3")
-    parser.add_argument("--checkpoint", default="aoyoyo_h3_v2_int8.safetensors")
+    parser.add_argument("--checkpoint", default="aoyoyo_h3_v2_nvfp4.safetensors")
     parser.add_argument("--ref", required=True, help="Path to reference image (e.g. /workspace/inputs/ref.png)")
+    parser.add_argument("--audio-ref", default="", help="Optional WAV/MP3 path for --audio forced (Audio-First mode)")
     parser.add_argument("--prompt-file", required=True, help="Path to plain-text prompt file")
     parser.add_argument("--size", default="736x1312", help="WxH (default 9:16 736x1312)")
     parser.add_argument("--frames", type=int, default=241, help="Frame count (241 ~= 10s @ 24fps)")
     parser.add_argument("--steps", type=int, default=8)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--lora", default="none", help="LoRA spec or 'none'")
-    parser.add_argument("--quant-dit", default="int8")
+    parser.add_argument("--quant-dit", default="nvfp4a8", choices=["nvfp4a8", "nvfp4", "int8"])
     parser.add_argument("--quant-text", default="nvfp4")
     parser.add_argument("--spark", default="off", choices=["on", "off"])
-    parser.add_argument("--audio", default="generate", choices=["generate", "off"])
+    parser.add_argument("--audio", default="generate", choices=["generate", "forced", "none", "off"])
     parser.add_argument("--out", default="/workspace/outputs/bench_tela.mp4")
     args = parser.parse_args()
 
@@ -62,6 +63,7 @@ def main() -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     report_path = out_path.with_suffix(".bench.json")
 
+    audio_arg = "none" if args.audio == "off" else args.audio
     cmd = [
         "tela", "render",
         "--checkpoint", args.checkpoint,
@@ -71,14 +73,18 @@ def main() -> int:
         "--spark", args.spark,
         "--lora", args.lora,
         "--ref", f"{args.ref}:0.92mp",
+    ]
+    if args.audio_ref:
+        cmd.extend(["--ref", args.audio_ref])
+    cmd.extend([
         "--size", args.size,
         "--frames", str(args.frames),
         "--steps", str(args.steps),
-        "--audio", args.audio,
+        "--audio", audio_arg,
         "--seed", str(args.seed),
         "--prompt", f"@{args.prompt_file}",
         "-o", str(out_path),
-    ]
+    ])
 
     print("[bench] GPU:", probe_gpu(), flush=True)
     print("[bench] CMD:", " ".join(cmd), flush=True)
