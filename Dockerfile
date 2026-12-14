@@ -23,7 +23,11 @@ ENV DEBIAN_FRONTEND=noninteractive \
     MODELS="h3core,aoyoyoh3" \
     START_SERVER="true" \
     TELA_PORT="8765" \
-    TELA_CHECKPOINT="aoyoyo_h3_v2_int8.safetensors" \
+    TELA_QUANT_DIT="nvfp4a8" \
+    TELA_QUANT_TEXT="nvfp4" \
+    TELA_QUANT_VAE="int8" \
+    TELA_AUTO_QUANTIZE="true" \
+    TELA_CHECKPOINT="aoyoyo_h3_v2_nvfp4.safetensors" \
     TELA_EXTRA_ARGS=""
 
 # 1. Lightweight system tools (NO PyTorch / NO ComfyUI bloat)
@@ -56,7 +60,10 @@ COPY scripts/bench_tela.py ${APP_DIR}/scripts/bench_tela.py
 COPY start.sh ${APP_DIR}/start.sh
 
 RUN sed -i 's/\r$//' ${APP_DIR}/start.sh ${APP_DIR}/scripts/*.py && \
-    chmod +x ${APP_DIR}/start.sh ${APP_DIR}/scripts/*.py
+    chmod +x ${APP_DIR}/start.sh ${APP_DIR}/scripts/*.py && \
+    echo "TELA_MODELS=${TELA_MODELS}" >> /etc/environment && \
+    printf 'export TELA_MODELS="%s"\n' "${TELA_MODELS}" > /etc/profile.d/tela_env.sh && \
+    chmod 644 /etc/profile.d/tela_env.sh
 
 EXPOSE 8765 22
 
