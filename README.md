@@ -1,6 +1,6 @@
 # Aoyoyo TelaPod — Bare-Metal C++/CUDA MiniMax-H3 Worker (NVFP4A8 + Warm `tela serve`)
 
-Zero-PyTorch, Zero-Volume RunPod Docker template powered by [`sfumato-ai/tela`](https://github.com/sfumato-ai/tela) (`v0.5.20`, CUDA 12.8 `sm_86/sm_89/sm_120`), optimized for **NVIDIA RTX PRO 4500 Blackwell (`$0.72/hr`)**.
+Zero-PyTorch, Zero-Volume RunPod Docker template powered by [`sfumato-ai/tela`](https://github.com/sfumato-ai/tela) (`v0.6.0`, CUDA 12.8 `sm_86/sm_89/sm_120`), optimized for **Google Colab L4** and **NVIDIA RTX PRO 4500 Blackwell (`$0.72/hr`)** with optional native 2D/3D upscaling (`relayvsr`, `seedvr2`, `seedvr2-7b`).
 
 ## Image
 - `ghcr.io/aoyoyoghj/aoyoyo-telapod:latest`
@@ -18,7 +18,7 @@ Zero-PyTorch, Zero-Volume RunPod Docker template powered by [`sfumato-ai/tela`](
 - **Expose HTTP Ports:** `8765` (`tela serve` OpenAI-compatible `/v1/*` API)
 - **Expose TCP Ports:** `22` (SSH — `TELA_MODELS=/workspace/tela_models` is persisted in `/etc/environment` and `/etc/profile.d/tela_env.sh`)
 - **Environment Variables:**
-  - `MODELS=h3core,aoyoyoh3`
+  - `MODELS=h3core,aoyoyoh3` (add `,relayvsr` or `,seedvr2` or `,seedvr2-7b` for native 2× upscaling to `1472×2624`)
   - `TELA_QUANT_DIT=nvfp4a8` (`nvfp4a8` | `nvfp4` | `int8`, default `nvfp4a8` for clearest Thai speech)
   - `TELA_QUANT_TEXT=nvfp4`
   - `TELA_QUANT_VAE=int8`

@@ -11,7 +11,7 @@ LABEL org.opencontainers.image.title="Aoyoyo TelaPod"
 LABEL org.opencontainers.image.description="Zero-PyTorch bare-metal C++/CUDA MiniMax-H3 (sfumato-ai/tela) worker & benchmark pod for RunPod Blackwell"
 LABEL org.opencontainers.image.authors="Aoyoyo GHJ"
 
-ARG TELA_VERSION=v0.5.20
+ARG TELA_VERSION=v0.6.0
 ARG TELA_CUDA=cu128
 
 ENV DEBIAN_FRONTEND=noninteractive \
