@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Extra custom tag (optional, e.g. v0.5.20)"
+        description: "Extra custom tag (optional, e.g. v0.6.0)"
         required: false
         default: ""
 
