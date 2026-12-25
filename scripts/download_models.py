@@ -4,9 +4,13 @@ Aoyoyo TelaPod — Atomic Model Downloader for sfumato-ai/tela
 Downloads MiniMax-H3 models into $TELA_MODELS using *.downloading + atomic rename.
 
 Supported MODELS packs:
-  - h3core    : Qwen3-VL 32B NVFP4 + Video VAE INT8-ConvRot + Audio VAE FP32
-  - aoyoyoh3  : Aoyoyo H3 v2 Realistic Fine-Tune INT8 (auto-includes h3core)
-  - h3ref2va  : Official MiniMax H3 Ref2VA INT8-ConvRot + AnyFlow2 4-step LoRA (auto-includes h3core)
+  - h3core          : Qwen3-VL 32B NVFP4 + Video VAE INT8-ConvRot + Audio VAE FP32
+  - aoyoyoh3        : Aoyoyo H3 v2 Realistic Fine-Tune INT8 (auto-includes h3core)
+  - h3ref2va        : Official MiniMax H3 Ref2VA INT8-ConvRot + AnyFlow2 4-step LoRA (auto-includes h3core)
+  - relayvsr        : RelayVSR x2 INT8-ConvRot + Flash VAE x2 FP32 (5.29 GB · fast 2K upscaler for ads)
+  - seedvr2         : SeedVR2 3B INT8-ConvRot + EMA VAE FP16 (3.96 GB · natural skin/3D temporal upscaler)
+  - seedvr2-7b      : SeedVR2 7B Sharp INT8-ConvRot + EMA VAE FP16 (8.83 GB · hero 2K/4K film upscaler)
+  - seedvr2-7b-fp16 : SeedVR2 7B Sharp FP16 + EMA VAE FP16 (16.98 GB · optional BF16 opt-out)
 """
 import argparse
 import json
@@ -69,6 +73,74 @@ MODEL_PACKS = {
                 "sfumato-ai/AnyFlow2-H3-safetensors",
                 "anyflow2_h3_ref2va_33b_4step_bf16.safetensors",
                 "loras/anyflow2_h3_ref2va_33b_4step_bf16.safetensors",
+            ),
+        ],
+    },
+    "relayvsr": {
+        "label": "RelayVSR x2 INT8-ConvRot + Flash VAE x2 (Fast 2x/2K Upscaler for Ads)",
+        "size_gb": 5.3,
+        "requires": [],
+        "files": [
+            (
+                "Comfy-Org/RelayVSR",
+                "diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+                "upscale_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+            ),
+            (
+                "Comfy-Org/RelayVSR",
+                "vae/relayvsr_flash_vae_x2_fp32.safetensors",
+                "vae/relayvsr_flash_vae_x2_fp32.safetensors",
+            ),
+        ],
+    },
+    "seedvr2": {
+        "label": "SeedVR2 3B INT8-ConvRot + EMA VAE FP16 (3D Temporal Upscaler)",
+        "size_gb": 4.0,
+        "requires": [],
+        "files": [
+            (
+                "Comfy-Org/SeedVR2",
+                "diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+                "upscale_models/seedvr2_3b_int8_convrot.safetensors",
+            ),
+            (
+                "Comfy-Org/SeedVR2",
+                "vae/seedvr2_ema_vae_fp16.safetensors",
+                "vae/seedvr2_ema_vae_fp16.safetensors",
+            ),
+        ],
+    },
+    "seedvr2-7b": {
+        "label": "SeedVR2 7B Sharp INT8-ConvRot + EMA VAE FP16 (Hero 2K/4K Film Upscaler)",
+        "size_gb": 8.8,
+        "requires": [],
+        "files": [
+            (
+                "Comfy-Org/SeedVR2",
+                "diffusion_models/seedvr2_7b_sharp_int8_convrot.safetensors",
+                "upscale_models/seedvr2_7b_sharp_int8_convrot.safetensors",
+            ),
+            (
+                "Comfy-Org/SeedVR2",
+                "vae/seedvr2_ema_vae_fp16.safetensors",
+                "vae/seedvr2_ema_vae_fp16.safetensors",
+            ),
+        ],
+    },
+    "seedvr2-7b-fp16": {
+        "label": "SeedVR2 7B Sharp FP16 + EMA VAE FP16 (BF16 Opt-Out Upscaler)",
+        "size_gb": 17.0,
+        "requires": [],
+        "files": [
+            (
+                "Comfy-Org/SeedVR2",
+                "diffusion_models/seedvr2_7b_sharp_fp16.safetensors",
+                "upscale_models/seedvr2_7b_sharp_fp16.safetensors",
+            ),
+            (
+                "Comfy-Org/SeedVR2",
+                "vae/seedvr2_ema_vae_fp16.safetensors",
+                "vae/seedvr2_ema_vae_fp16.safetensors",
             ),
         ],
     },
